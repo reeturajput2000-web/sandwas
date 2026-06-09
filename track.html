@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Route - Hotel Sandwas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* ANIMATED BACKGROUND - FULL SCREEN */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -3;
+        }
+        
+        /* MOUNTAIN BACKGROUND IMAGE */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2000') center/cover no-repeat;
+            opacity: 0.3;
+            z-index: -2;
+            animation: slowZoom 30s ease-in-out infinite alternate;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        /* FLOATING PARTICLES */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        /* LANGUAGE CSS */
+        .english { display: none; }
+        .hindi, .english { display: revert; }
+        
+        .lang-switcher {
+            position: fixed;
+            top: 75px;
+            right: 15px;
+            z-index: 1001;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 5px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideDown 0.5s ease-out;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lang-switcher button {
+            padding: 8px 18px;
+            margin: 2px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .lang-switcher button.active {
+            background: #f59e0b;
+            color: white;
+            box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+        }
+        
+       .navbar { 
+           background: rgba(255,255,255,0.1); 
+           backdrop-filter: blur(20px);
+           border-bottom: 1px solid rgba(255,255,255,0.2);
+           padding: 15px 0; 
+           position: sticky; 
+           top: 0; 
+           z-index: 1000; 
+           box-shadow: 0 2px 30px rgba(0,0,0,0.1); 
+       }
+       .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+       .logo { font-size: 24px; font-weight: 700; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+       .nav-links { display: flex; gap: 30px; list-style: none; }
+       .nav-links a { 
+           text-decoration: none; 
+           color: white; 
+           font-weight: 600; 
+           transition: all 0.3s; 
+           padding: 8px 16px; 
+           border-radius: 8px;
+           text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+       }
+       .nav-links a:hover,.nav-links a.active { 
+           background: rgba(255,255,255,0.25); 
+           backdrop-filter: blur(10px);
+           transform: translateY(-2px);
+       }
+       
+       .page-nav { 
+           background: rgba(255,255,255,0.15); 
+           backdrop-filter: blur(20px);
+           border: 1px solid rgba(255,255,255,0.2);
+           padding: 15px 20px; 
+           box-shadow: 0 8px 32px rgba(0,0,0,0.1); 
+           display: flex; 
+           justify-content: space-between; 
+           align-items: center; 
+           max-width: 1200px; 
+           margin: 20px auto 0; 
+           border-radius: 15px;
+           animation: fadeIn 0.6s ease-out;
+       }
+       .nav-btn { 
+           background: linear-gradient(135deg, #667eea, #764ba2); 
+           color: white; 
+           padding: 12px 30px; 
+           border-radius: 50px; 
+           text-decoration: none; 
+           font-weight: 600; 
+           transition: all 0.3s;
+           box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+       }
+       .nav-btn:hover { 
+           transform: translateX(-3px) scale(1.05); 
+           box-shadow: 0 6px 25px rgba(102,126,234,0.6);
+       }
+       .nav-btn.next:hover { transform: translateX(3px) scale(1.05); }
+       
+       .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+       
+       .page-title { 
+           text-align: center; 
+           font-size: 48px; 
+           margin-bottom: 50px; 
+           color: white; 
+           font-weight: 800;
+           animation: fadeInUp 0.8s ease-out;
+           text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+       }
+       
+       /* GLASSMORPHISM CARDS */
+       .step-card { 
+           background: rgba(255,255,255,0.12); 
+           backdrop-filter: blur(20px);
+           border: 1px solid rgba(255,255,255,0.25);
+           border-radius: 25px; 
+           padding: 35px; 
+           margin-bottom: 30px; 
+           box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+           transition: 0.4s;
+           animation: fadeInUp 0.6s ease-out backwards;
+       }
+       .step-card:nth-child(2) { animation-delay: 0.1s; }
+       .step-card:nth-child(3) { animation-delay: 0.2s; }
+       .step-card:nth-child(4) { animation-delay: 0.3s; }
+       .step-card:nth-child(5) { animation-delay: 0.4s; }
+       .step-card:nth-child(6) { animation-delay: 0.5s; }
+       
+       .step-card:hover { 
+           transform: translateY(-10px); 
+           box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+           background: rgba(255,255,255,0.18);
+           border-color: rgba(255,255,255,0.4);
+       }
+       .step-card img { 
+           width: 100%; 
+           border-radius: 15px; 
+           margin: 20px 0; 
+           transition: 0.4s;
+           box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+       }
+       .step-card:hover img {
+           transform: scale(1.03);
+           box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+       }
+       .step-card h3 { 
+           color: white; 
+           font-size: 28px; 
+           margin-bottom: 15px;
+           font-weight: 700;
+           text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+       }
+       .step-card p { 
+           margin-bottom: 10px; 
+           line-height: 1.8; 
+           color: rgba(255,255,255,0.95); 
+           font-size: 16px;
+           text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+       }
+       .step-card p strong {
+           color: #fbbf24;
+           font-weight: 700;
+           text-shadow: 0 2px 8px rgba(251,191,36,0.5);
+       }
+       .btn-map { 
+           display: inline-block; 
+           background: linear-gradient(135deg, #f59e0b, #d97706); 
+           color: white; 
+           padding: 14px 35px; 
+           border-radius: 50px; 
+           text-decoration: none; 
+           margin-top: 15px; 
+           font-weight: 600;
+           transition: 0.3s;
+           box-shadow: 0 5px 20px rgba(245,158,11,0.4);
+       }
+       .btn-map:hover {
+           transform: translateY(-3px);
+           box-shadow: 0 8px 30px rgba(245,158,11,0.6);
+       }
+       
+       .whatsapp-float { 
+           position: fixed; 
+           width: 60px; 
+           height: 60px; 
+           bottom: 25px; 
+           right: 25px; 
+           background-color: #25D366; 
+           color: #FFF; 
+           border-radius: 50px; 
+           text-align: center; 
+           font-size: 35px; 
+           box-shadow: 0 8px 25px rgba(37,211,102,0.5); 
+           z-index: 1000; 
+           display: flex; 
+           align-items: center; 
+           justify-content: center; 
+           text-decoration: none;
+           animation: pulse 2s infinite;
+       }
+       .whatsapp-float:hover {
+           transform: scale(1.1);
+       }
+       
+       @keyframes fadeIn {
+           from { opacity: 0; }
+           to { opacity: 1; }
+       }
+       @keyframes fadeInUp {
+           from { opacity: 0; transform: translateY(40px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+       @keyframes pulse {
+           0%, 100% { box-shadow: 0 8px 25px rgba(37,211,102,0.5); }
+           50% { box-shadow: 0 8px 35px rgba(37,211,102,0.8); }
+       }
+       
+       @media (max-width: 768px) { 
+           .lang-switcher { top: 70px; right: 10px; }
+           .nav-links { gap: 15px; font-size: 14px; } 
+           .page-nav { flex-direction: column; gap: 15px; margin: 10px; } 
+           .nav-btn { width: 100%; text-align: center; }
+           .page-title { font-size: 32px; }
+           .step-card { padding: 25px; }
+           .step-card h3 { font-size: 22px; }
+           .whatsapp-float { width: 55px; height: 55px; font-size: 28px; bottom: 20px; right: 20px; }
+       }
+    </style>
+</head>
+<body>
+    <!-- FLOATING PARTICLES -->
+    <div class="particles" id="particles"></div>
+    
+    <a href="https://wa.me/918580445655?text=Track%20Route%20Help" class="whatsapp-float" target="_blank">💬</a>
+    
+    <!-- Language Switcher Button -->
+    <div class="lang-switcher">
+        <button onclick="switchLang('hindi')" id="btn-hindi" class="active">हिंदी</button>
+        <button onclick="switchLang('english')" id="btn-english">English</button>
+    </div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="hindi">🏔️ Hotel Sandwas</span>
+                <span class="english">🏔️ Hotel Sandwas</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">
+                    <span class="hindi">Home</span>
+                    <span class="english">Home</span>
+                </a></li>
+                <li><a href="track.html" class="active">
+                    <span class="hindi">Track</span>
+                    <span class="english">Track</span>
+                </a></li>
+                <li><a href="gallery.html">
+                    <span class="hindi">Gallery</span>
+                    <span class="english">Gallery</span>
+                </a></li>
+                <li><a href="details.html">
+                    <span class="hindi">Details</span>
+                    <span class="english">Details</span>
+                </a></li>
+                <li><a href="booking.html">
+                    <span class="hindi">Book Now</span>
+                    <span class="english">Book Now</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="page-nav">
+        <a href="index.html" class="nav-btn">
+            <span class="hindi">← Back: Home</span>
+            <span class="english">← Back: Home</span>
+        </a>
+        <span style="font-weight: 600; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+            <span class="hindi">🗺️ Track Route</span>
+            <span class="english">🗺️ Track Route</span>
+        </span>
+        <a href="gallery.html" class="nav-btn next">
+            <span class="hindi">Next: Gallery →</span>
+            <span class="english">Next: Gallery →</span>
+        </a>
+    </div>
+    
+    <div class="container">
+        <h1 class="page-title">
+            <span class="hindi">🗺️ होटल तक पहुंचने का रास्ता</span>
+            <span class="english">🗺️ Route to Reach Hotel</span>
+        </h1>
+        
+        <div class="step-card">
+            <h3>
+                <span class="hindi">1️⃣ Thachi Bus Stand पहुंचें</span>
+                <span class="english">1️⃣ Reach Thachi Bus Stand</span>
+            </h3>
+            <img src="images/traking/thachi-bus-stand.jpg" alt="Thachi Bus Stand">
+            <p>
+                <span class="hindi">📍 <strong>PHC Thachi के सामने उतरें</strong> - दाएं तरफ पीला PHC Building</span>
+                <span class="english">📍 <strong>Get down at PHC Thachi</strong> - Yellow PHC Building on right side</span>
+            </p>
+            <p>
+                <span class="hindi">🅿️ <strong>पार्किंग:</strong> गाड़ी Safe जगह खड़ी करें</span>
+                <span class="english">🅿️ <strong>Parking:</strong> Park your vehicle at safe place</span>
+            </p>
+            <p>
+                <span class="hindi">🚌 <strong>बस:</strong> Mandi से 2 घंटे | Kullu से 2.5 घंटे</span>
+                <span class="english">🚌 <strong>Bus:</strong> 2 hours from Mandi | 2.5 hours from Kullu</span>
+            </p>
+            <a href="https://maps.app.goo.gl/fDoNZRBvKgFVmHWs9" target="_blank" class="btn-map">
+                <span class="hindi">📍 Google Map</span>
+                <span class="english">📍 Google Map</span>
+            </a>
+        </div>
+        
+        <div class="step-card">
+            <h3>
+                <span class="hindi">2️⃣ कच्चा ट्रैक शुरू - 15 Min Walk</span>
+                <span class="english">2️⃣ Rough Track Starts - 15 Min Walk</span>
+            </h3>
+            <img src="images/traking/track-start-kachcha.jpg" alt="Track Start">
+            <p>
+                <span class="hindi">🥾 <strong>बस स्टैंड से 50 मीटर</strong> - कच्चा लिंक रोड शुरू</span>
+                <span class="english">🥾 <strong>50 meters from Bus Stand</strong> - Rough link road starts</span>
+            </p>
+            <p>
+                <span class="hindi">🌊 <strong>छोटा नाला Cross करें</strong> - पत्थरों से आराम से पार</span>
+                <span class="english">🌊 <strong>Cross Small Stream</strong> - Easily cross via stones</span>
+            </p>
+            <p>
+                <span class="hindi">🌲 <strong>घना देवदार का जंगल</strong> - अब 100% प्रकृति</span>
+                <span class="english">🌲 <strong>Dense Deodar Forest</strong> - Now 100% Nature</span>
+            </p>
+            <a href="https://maps.app.goo.gl/9WG4e4Vc5KoWWpfMA" target="_blank" class="btn-map">
+                <span class="hindi">📍 Track Start</span>
+                <span class="english">📍 Track Start</span>
+            </a>
+        </div>
+        
+        <div class="step-card">
+            <h3>
+                <span class="hindi">3️⃣ Natural Spring Water Point 💧</span>
+                <span class="english">3️⃣ Natural Spring Water Point 💧</span>
+            </h3>
+            <img src="images/traking/spring-water-source.jpg" alt="Spring Water">
+            <img src="images/traking/crystal-pond.jpg" alt="Crystal Pond">
+            <p>
+                <span class="hindi">💧 <strong>Underground Spring</strong> - बर्फ जैसा ठंडा, शीशे सा साफ</span>
+                <span class="english">💧 <strong>Underground Spring</strong> - Ice cold, crystal clear</span>
+            </p>
+            <p>
+                <span class="hindi">🐟 <strong>प्राकृतिक तालाब</strong> - मछलियां तैरती दिखेंगी</span>
+                <span class="english">🐟 <strong>Natural Pond</strong> - Fish swimming visible</span>
+            </p>
+            <a href="https://maps.app.goo.gl/TVrM689WkTqCqwgb8" target="_blank" class="btn-map">
+                <span class="hindi">📍 Spring Point</span>
+                <span class="english">📍 Spring Point</span>
+            </a>
+        </div>
+        
+        <div class="step-card">
+            <h3>
+                <span class="hindi">4️⃣ पहुंच गए Hotel Sandwas ✅</span>
+                <span class="english">4️⃣ Reached Hotel Sandwas ✅</span>
+            </h3>
+            <img src="images/traking/sandwas-valley-view.jpg" alt="Hotel View">
+            <p>
+                <span class="hindi">🏔️ <strong>Welcome!</strong> - सीढ़ीदार खेतों के बीच होटल</span>
+                <span class="english">🏔️ <strong>Welcome!</strong> - Hotel amidst terraced farms</span>
+            </p>
+            <p>
+                <span class="hindi">🌾 <strong>360° Valley View</strong> - हर कमरे से पहाड़ों का नज़ारा</span>
+                <span class="english">🌾 <strong>360° Valley View</strong> - Mountain view from every room</span>
+            </p>
+            <a href="https://maps.app.goo.gl/A8SEF7xdjeo7MBqD9" target="_blank" class="btn-map">
+                <span class="hindi">📍 Hotel Location</span>
+                <span class="english">📍 Hotel Location</span>
+            </a>
+        </div>
+        
+        <div class="step-card">
+            <h3>
+                <span class="hindi">❄️ Winter Special: Dec-Feb</span>
+                <span class="english">❄️ Winter Special: Dec-Feb</span>
+            </h3>
+            <img src="images/traking/snow-winter-sandwas.jpg" alt="Snow">
+            <p>
+                <span class="hindi">🌨️ <strong>बर्फ की चादर</strong> - Switzerland फील</span>
+                <span class="english">🌨️ <strong>Snow Covered</strong> - Switzerland feel</span>
+            </p>
+            <p>
+                <span class="hindi">☕ <strong>बोनफायर + गर्म कॉफी</strong> - Lifetime Memory</span>
+                <span class="english">☕ <strong>Bonfire + Hot Coffee</strong> - Lifetime Memory</span>
+            </p>
+        </div>
+    </div>
+
+<script>
+// LANGUAGE SCRIPT - FULL FIXED
+function switchLang(lang) {
+  localStorage.setItem('selectedLang', lang);
+  applyLang(lang);
+  
+  document.querySelectorAll('a').forEach(link => {
+    if(link.href.includes('.html') && !link.href.includes('#')) {
+      let url = new URL(link.href, window.location.href);
+      url.searchParams.set('lang', lang);
+      link.href = url.toString();
+    }
+  });
+}
+
+function applyLang(lang) {
+  document.querySelectorAll('.hindi').forEach(el => {
+    el.style.display = lang === 'hindi' ? 'revert' : 'none';
+  });
+  document.querySelectorAll('.english').forEach(el => {
+    el.style.display = lang === 'english' ? 'revert' : 'none';
+  });
+  
+  document.getElementById('btn-hindi').classList.toggle('active', lang === 'hindi');
+  document.getElementById('btn-english').classList.toggle('active', lang === 'english');
+  document.documentElement.lang = lang === 'hindi' ? 'hi' : 'en';
+}
+
+// CREATE FLOATING PARTICLES
+function createParticles() {
+    const container = document.getElementById('particles');
+    for(let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+        container.appendChild(particle);
+    }
+}
+
+window.onload = function() {
+  let urlParams = new URLSearchParams(window.location.search);
+  let langFromUrl = urlParams.get('lang');
+  let langFromStorage = localStorage.getItem('selectedLang');
+  let finalLang = langFromUrl || langFromStorage || 'hindi';
+  
+  if(langFromUrl) {
+    localStorage.setItem('selectedLang', langFromUrl);
+  }
+  
+  applyLang(finalLang);
+  createParticles();
+}
+</script>
+
+</body>
+</html>

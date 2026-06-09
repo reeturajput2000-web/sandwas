@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Details - Hotel Sandwas</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        background: #1e3a8a;
+        background-image: 
+            linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #1e1b4b 100%);
+        min-height: 100vh;
+        position: relative;
+    }
+    
+    /* SUBTLE ANIMATED OVERLAY - TEXT नहीं छुपेगा */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+        animation: subtleMove 20s ease infinite;
+        z-index: 0;
+        pointer-events: none;
+    }
+    @keyframes subtleMove {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.1); }
+    }
+    
+    /* CONTENT को ऊपर लाओ */
+    .navbar, .page-nav, .container, .footer { position: relative; z-index: 1; }
+    
+    /* LANGUAGE CSS */
+    .english { display: none; }
+    
+    .lang-switcher {
+        position: fixed;
+        top: 75px;
+        right: 15px;
+        z-index: 1001;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(10px);
+        padding: 5px;
+        border-radius: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .lang-switcher button {
+        padding: 8px 18px;
+        margin: 2px;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.3s;
+        color: white;
+    }
+    .lang-switcher button.active {
+        background: #f59e0b;
+        color: white;
+        box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+    }
+    
+    /* Top Menu */
+   .navbar { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(15px); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.1); }
+   .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+   .logo { font-size: 24px; font-weight: 700; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+   .nav-links { display: flex; gap: 30px; list-style: none; }
+   .nav-links a { text-decoration: none; color: white; font-weight: 600; transition: all 0.3s; padding: 8px 16px; border-radius: 8px; text-shadow: 0 1px 5px rgba(0,0,0,0.3); }
+   .nav-links a:hover,.nav-links a.active { background: rgba(255,255,255,0.2); }
+    
+    /* Back/Next Bar */
+   .page-nav { background: rgba(0,0,0,0.4); backdrop-filter: blur(15px); padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 20px auto; border-radius: 15px; border: 1px solid rgba(255,255,255,0.15); }
+   .nav-btn { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.25); }
+   .nav-btn:hover { background: rgba(255,255,255,0.25); transform: translateX(-3px); }
+   .nav-btn.next:hover { transform: translateX(3px); }
+    
+   .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+   .page-header { text-align: center; margin-bottom: 60px; }
+   .page-header h1 { font-size: 48px; color: white; margin-bottom: 15px; font-weight: 700; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+   .page-header p { font-size: 20px; color: rgba(255,255,255,0.95); font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    
+   .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 50px; }
+   .detail-card { 
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 20px; 
+        padding: 40px; 
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        transition: all 0.3s;
+    }
+   .detail-card:hover { 
+        transform: translateY(-8px); 
+        box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+        background: rgba(255,255,255,0.98);
+    }
+   .detail-card h3 { 
+        font-size: 28px; 
+        color: #667eea; 
+        margin-bottom: 20px; 
+        display: flex; 
+        align-items: center; 
+        gap: 12px;
+    }
+   .detail-card p { 
+        font-size: 16px; 
+        color: #2c3e50; 
+        line-height: 1.9; 
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+   .detail-card ul { 
+        list-style: none; 
+        margin-top: 20px;
+    }
+   .detail-card ul li { 
+        padding: 12px 0; 
+        color: #2c3e50; 
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+    }
+   .detail-card ul li:last-child { border-bottom: none; }
+   .detail-card ul li:before { 
+        content: "✓"; 
+        color: #667eea; 
+        font-weight: 700; 
+        font-size: 20px;
+    }
+    
+   .price-table { 
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 20px; 
+        padding: 40px; 
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        margin-bottom: 50px;
+    }
+   .price-table h3 { 
+        font-size: 32px; 
+        color: #2c3e50; 
+        margin-bottom: 30px; 
+        text-align: center;
+    }
+   .price-row { 
+        display: flex; 
+        justify-content: space-between; 
+        padding: 20px 0; 
+        border-bottom: 2px solid rgba(0,0,0,0.1);
+        font-size: 18px;
+    }
+   .price-row:last-child { border-bottom: none; }
+   .price-label { color: #2c3e50; font-weight: 600; }
+   .price-value { color: #667eea; font-weight: 700; font-size: 22px; }
+    
+   .action-buttons { 
+        text-align: center; 
+        padding: 50px 20px; 
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+   .action-buttons h3 { 
+        font-size: 32px; 
+        color: #2c3e50; 
+        margin-bottom: 30px;
+    }
+   .btn-action { 
+        display: inline-block; 
+        padding: 18px 45px; 
+        border-radius: 50px; 
+        text-decoration: none; 
+        margin: 10px; 
+        font-weight: 700; 
+        font-size: 18px; 
+        transition: all 0.3s; 
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+   .btn-book { background: #667eea; color: white; }
+   .btn-book:hover { background: #764ba2; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(102,126,234,0.4); }
+   .btn-whatsapp { background: #25D366; color: white; }
+   .btn-whatsapp:hover { background: #128C7E; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+   .btn-call { background: #FF3B30; color: white; }
+   .btn-call:hover { background: #D70015; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,59,48,0.4); }
+    
+   .footer { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); color: white; text-align: center; padding: 40px 20px; margin-top: 80px; border-top: 1px solid rgba(255,255,255,0.1); }
+   .footer h3 { font-size: 28px; margin-bottom: 15px; color: #f59e0b; }
+   .footer p { margin: 8px 0; font-size: 16px; }
+   .footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 14px; opacity: 0.8; }
+    
+   .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 25px; right: 25px; background-color: #25D366; color: #FFF; border-radius: 50px; text-align: center; font-size: 35px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; animation: pulse 2s infinite; }
+    
+    @keyframes pulse {
+        0% { box-shadow: 0 0 rgba(37,211,102, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(37,211,102, 0); }
+        100% { box-shadow: 0 0 rgba(37,211,102, 0); }
+    }
+    
+    @media (max-width: 768px) { 
+        .nav-links { gap: 10px; font-size: 13px; } 
+        .nav-links a { padding: 6px 10px; } 
+        .page-nav { flex-direction: column; gap: 15px; } 
+        .nav-btn { width: 100%; text-align: center; justify-content: center; }
+        .page-header h1 { font-size: 36px; }
+        .details-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+    <div class="lang-switcher">
+        <button onclick="switchLang('hindi')" id="btn-hindi" class="active">हिंदी</button>
+        <button onclick="switchLang('english')" id="btn-english">English</button>
+    </div>
+
+    <a href="https://wa.me/918580445655?text=Hotel%20Details%20Enquiry" class="whatsapp-float" target="_blank">💬</a>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏔️ Hotel Sandwas</div>
+            <ul class="nav-links">
+                <li><a href="index.html"><span class="hindi">Home</span><span class="english">Home</span></a></li>
+                <li><a href="track.html"><span class="hindi">Track</span><span class="english">Track</span></a></li>
+                <li><a href="gallery.html"><span class="hindi">Gallery</span><span class="english">Gallery</span></a></li>
+                <li><a href="details.html" class="active"><span class="hindi">Details</span><span class="english">Details</span></a></li>
+                <li><a href="booking.html"><span class="hindi">Book Now</span><span class="english">Book Now</span></a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="page-nav">
+        <a href="gallery.html" class="nav-btn">
+            <span class="hindi">← Back: Gallery</span>
+            <span class="english">← Back: Gallery</span>
+        </a>
+        <span style="font-weight: 600; color: white;">
+            <span class="hindi">🏨 Hotel Details</span>
+            <span class="english">🏨 Hotel Details</span>
+        </span>
+        <a href="booking.html" class="nav-btn next">
+            <span class="hindi">Next: Book Now →</span>
+            <span class="english">Next: Book Now →</span>
+        </a>
+    </div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>
+                <span class="hindi">🏔️ Hotel Sandwas Details</span>
+                <span class="english">🏔️ Hotel Sandwas Details</span>
+            </h1>
+            <p>
+                <span class="hindi">आपके सपनों का पहाड़ी होम स्टे</span>
+                <span class="english">Your Dream Hill Homestay</span>
+            </p>
+        </div>
+        
+        <div class="details-grid">
+            <div class="detail-card">
+                <h3>
+                    <span class="hindi">🏡 Rooms & Amenities</span>
+                    <span class="english">🏡 Rooms & Amenities</span>
+                </h3>
+                <p>
+                    <span class="hindi">हमारे पास Total 8 Premium Rooms हैं - सभी Valley Facing और Fully Equipped।</span>
+                    <span class="english">We have Total 8 Premium Rooms - All Valley Facing and Fully Equipped.</span>
+                </p>
+                <ul>
+                    <li><span class="hindi">Deluxe Valley View Rooms - 6 Rooms</span><span class="english">Deluxe Valley View Rooms - 6 Rooms</span></li>
+                    <li><span class="hindi">Family Suite with Balcony - 2 Rooms</span><span class="english">Family Suite with Balcony - 2 Rooms</span></li>
+                    <li><span class="hindi">Attached Bathroom + Geyser</span><span class="english">Attached Bathroom + Geyser</span></li>
+                    <li><span class="hindi">24x7 Hot Water Supply</span><span class="english">24x7 Hot Water Supply</span></li>
+                    <li><span class="hindi">Room Heater + Electric Blanket</span><span class="english">Room Heater + Electric Blanket</span></li>
+                    <li><span class="hindi">Free WiFi + Power Backup</span><span class="english">Free WiFi + Power Backup</span></li>
+                    <li><span class="hindi">Room Service Available</span><span class="english">Room Service Available</span></li>
+                    <li><span class="hindi">Private Balcony with Mountain View</span><span class="english">Private Balcony with Mountain View</span></li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <h3>
+                    <span class="hindi">🍽️ Food & Dining</span>
+                    <span class="english">🍽️ Food & Dining</span>
+                </h3>
+                <p>
+                    <span class="hindi">100% Home Made पहाड़ी खाना - Organic Ingredients के साथ।</span>
+                    <span class="english">100% Home Made Pahadi Food - With Organic Ingredients.</span>
+                </p>
+                <ul>
+                    <li><span class="hindi">Breakfast Included in Room Rent</span><span class="english">Breakfast Included in Room Rent</span></li>
+                    <li><span class="hindi">Lunch & Dinner on Order</span><span class="english">Lunch & Dinner on Order</span></li>
+                    <li><span class="hindi">Special: Sidu, Rajma Chawal, Trout Fish</span><span class="english">Special: Sidu, Rajma Chawal, Trout Fish</span></li>
+                    <li><span class="hindi">Bonfire + BBQ Arrangement</span><span class="english">Bonfire + BBQ Arrangement</span></li>
+                    <li><span class="hindi">Veg & Non-Veg Both Available</span><span class="english">Veg & Non-Veg Both Available</span></li>
+                    <li><span class="hindi">Local Himachali Thali</span><span class="english">Local Himachali Thali</span></li>
+                    <li><span class="hindi">Home Made Apple Jam & Honey</span><span class="english">Home Made Apple Jam & Honey</span></li>
+                    <li><span class="hindi">Evening Tea with Pakoras</span><span class="english">Evening Tea with Pakoras</span></li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <h3>
+                    <span class="hindi">🎯 Activities & Experiences</span>
+                    <span class="english">🎯 Activities & Experiences</span>
+                </h3>
+                <p>
+                    <span class="hindi">यहाँ रुकना मतलब सिर्फ सोना नहीं - Experience करना है।</span>
+                    <span class="english">Staying here means not just sleeping - It's an Experience.</span>
+                </p>
+                <ul>
+                    <li><span class="hindi">15 Min Nature Trek to Waterfall</span><span class="english">15 Min Nature Trek to Waterfall</span></li>
+                    <li><span class="hindi">Star Gazing at Night - Zero Light Pollution</span><span class="english">Star Gazing at Night - Zero Light Pollution</span></li>
+                    <li><span class="hindi">Morning Bird Watching</span><span class="english">Morning Bird Watching</span></li>
+                    <li><span class="hindi">Village Walk & Local Culture Tour</span><span class="english">Village Walk & Local Culture Tour</span></li>
+                    <li><span class="hindi">Bonfire with Nati Dance</span><span class="english">Bonfire with Nati Dance</span></li>
+                    <li><span class="hindi">Apple Orchard Visit (Seasonal)</span><span class="english">Apple Orchard Visit (Seasonal)</span></li>
+                    <li><span class="hindi">Fishing in Local Stream</span><span class="english">Fishing in Local Stream</span></li>
+                    <li><span class="hindi">Photography Tours</span><span class="english">Photography Tours</span></li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <h3>
+                    <span class="hindi">🚗 Location & Connectivity</span>
+                    <span class="english">🚗 Location & Connectivity</span>
+                </h3>
+                <p>
+                    <span class="hindi">Thachi Valley के दिल में - प्रकृति के बीच लेकिन Connected।</span>
+                    <span class="english">In the heart of Thachi Valley - Amidst nature but Connected.</span>
+                </p>
+                <ul>
+                    <li><span class="hindi">Thachi Bus Stand - 15 Min Walk</span><span class="english">Thachi Bus Stand - 15 Min Walk</span></li>
+                    <li><span class="hindi">Mandi - 65 KM (2 Hours Drive)</span><span class="english">Mandi - 65 KM (2 Hours Drive)</span></li>
+                    <li><span class="hindi">Kullu - 70 KM (2.5 Hours Drive)</span><span class="english">Kullu - 70 KM (2.5 Hours Drive)</span></li>
+                    <li><span class="hindi">Manali - 110 KM (4 Hours Drive)</span><span class="english">Manali - 110 KM (4 Hours Drive)</span></li>
+                    <li><span class="hindi">Nearest Airport: Bhuntar (Kullu)</span><span class="english">Nearest Airport: Bhuntar (Kullu)</span></li>
+                    <li><span class="hindi">Safe Parking Available</span><span class="english">Safe Parking Available</span></li>
+                    <li><span class="hindi">Taxi Pickup/Drop Facility</span><span class="english">Taxi Pickup/Drop Facility</span></li>
+                    <li><span class="hindi">4G Network Available</span><span class="english">4G Network Available</span></li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <h3>
+                    <span class="hindi">❄️ Best Time to Visit</span>
+                    <span class="english">❄️ Best Time to Visit</span>
+                </h3>
+                <p>
+                    <span class="hindi">हर Season का अपना अलग मज़ा है यहाँ।</span>
+                    <span class="english">Every Season has its own unique charm here.</span>
+                </p>
+                <ul>
+                    <li><span class="hindi"><strong>Summer (Apr-Jun):</strong> Pleasant Weather, Trekking</span><span class="english"><strong>Summer (Apr-Jun):</strong> Pleasant Weather, Trekking</span></li>
+                    <li><span class="hindi"><strong>Monsoon (Jul-Sep):</strong> Lush Green, Waterfalls Full</span><span class="english"><strong>Monsoon (Jul-Sep):</strong> Lush Green, Waterfalls Full</span></li>
+                    <li><span class="hindi"><strong>Autumn (Oct-Nov):</strong> Clear Skies, Best Views</span><span class="english"><strong>Autumn (Oct-Nov):</strong> Clear Skies, Best Views</span></li>
+                    <li><span class="hindi"><strong>Winter (Dec-Feb):</strong> Snowfall, Bonfire, Switzerland Feel</span><span class="english"><strong>Winter (Dec-Feb):</strong> Snowfall, Bonfire, Switzerland Feel</span></li>
+                    <li><span class="hindi"><strong>Spring (Mar):</strong> Flowers Bloom, Perfect Temperature</span><span class="english"><strong>Spring (Mar):</strong> Flowers Bloom, Perfect Temperature</span></li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <h3>
+                    <span class="hindi">✅ Why Choose Us</span>
+                    <span class="english">✅ Why Choose Us</span>
+                </h3>
+                <p>
+                    <span class="hindi">Hotel Sandwas सिर्फ एक होटल नहीं - एक Experience है।</span>
+                    <span class="english">Hotel Sandwas is not just a hotel - It's an Experience.</span>
+                </p>
+                <ul>
+                    <li><span class="hindi">100% Natural Spring Water</span><span class="english">100% Natural Spring Water</span></li>
+                    <li><span class="hindi">Family Owned - Personal Care</span><span class="english">Family Owned - Personal Care</span></li>
+                    <li><span class="hindi">No AC Needed - Natural Cooling</span><span class="english">No AC Needed - Natural Cooling</span></li>
+                    <li><span class="hindi">Peaceful & Crowd Free</span><span class="english">Peaceful & Crowd Free</span></li>
+                    <li><span class="hindi">Authentic Himachali Hospitality</span><span class="english">Authentic Himachali Hospitality</span></li>
+                    <li><span class="hindi">Budget Friendly Rates</span><span class="english">Budget Friendly Rates</span></li>
+                    <li><span class="hindi">Pet Friendly (Prior Info)</span><span class="english">Pet Friendly (Prior Info)</span></li>
+                    <li><span class="hindi">5 Star Google Rating</span><span class="english">5 Star Google Rating</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="price-table">
+            <h3>
+                <span class="hindi">💰 Room Tariff (Per Night)</span>
+                <span class="english">💰 Room Tariff (Per Night)</span>
+            </h3>
+            <div class="price-row">
+                <span class="price-label">
+                    <span class="hindi">Deluxe Valley View Room (2 Adults)</span>
+                    <span class="english">Deluxe Valley View Room (2 Adults)</span>
+                </span>
+                <span class="price-value">₹2,500/-</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">
+                    <span class="hindi">Family Suite with Balcony (4 Adults)</span>
+                    <span class="english">Family Suite with Balcony (4 Adults)</span>
+                </span>
+                <span class="price-value">₹4,000/-</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">
+                    <span class="hindi">Extra Person (Above 12 Years)</span>
+                    <span class="english">Extra Person (Above 12 Years)</span>
+                </span>
+                <span class="price-value">₹600/-</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">
+                    <span class="hindi">Child (5-12 Years)</span>
+                    <span class="english">Child (5-12 Years)</span>
+                </span>
+                <span class="price-value">₹300/-</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">
+                    <span class="hindi">Bonfire Arrangement</span>
+                    <span class="english">Bonfire Arrangement</span>
+                </span>
+                <span class="price-value">₹800/-</span>
+            </div>
+            <p style="text-align:center; margin-top:30px; color:rgba(255,255,255,0.8); font-size:16px;">
+                <span class="hindi">*Breakfast Included | GST Extra | Check-in: 12 PM | Check-out: 11 AM</span>
+                <span class="english">*Breakfast Included | GST Extra | Check-in: 12 PM | Check-out: 11 AM</span>
+            </p>
+        </div>
+        
+        <div class="action-buttons">
+            <h3>
+                <span class="hindi">📞 अभी Contact करें</span>
+                <span class="english">📞 Contact Now</span>
+            </h3>
+            <a href="booking.html" class="btn-action btn-book">
+                <span class="hindi">📅 Online Book करें</span>
+                <span class="english">📅 Book Online</span>
+            </a>
+            <a href="https://wa.me/918580445655?text=Hi%2C%20Hotel%20Details%20देखी%20Booking%20करनी%20है" class="btn-action btn-whatsapp" target="_blank">
+                <span class="hindi">💬 WhatsApp करें</span>
+                <span class="english">💬 WhatsApp Us</span>
+            </a>
+            <a href="tel:+918580445655" class="btn-action btn-call">
+                <span class="hindi">📞 Call करें</span>
+                <span class="english">📞 Call Us</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <h3>Hotel Sandwas, Thachi</h3>
+        <p>
+            <span class="hindi">📍 Village Sandwas, Thachi Valley, Mandi, Himachal Pradesh</span>
+            <span class="english">📍 Village Sandwas, Thachi Valley, Mandi, Himachal Pradesh</span>
+        </p>
+        <p>
+            <span class="hindi">📞 +91 85804 45655 | 📧 info@hotelsandwas.com</span>
+            <span class="english">📞 +91 85804 45655 | 📧 info@hotelsandwas.com</span>
+        </p>
+        <p>
+            <span class="hindi">👤 Owner: Ramesh Thakur</span>
+            <span class="english">👤 Owner: Ramesh Thakur</span>
+        </p>
+        <div class="footer-bottom">
+            <span class="hindi">© 2026 Hotel Sandwas. सभी अधिकार सुरक्षित हैं</span>
+            <span class="english">© 2026 Hotel Sandwas. All Rights Reserved</span>
+        </div>
+    </div>
+
+<script>
+    function switchLang(lang) {
+        if (lang === 'hindi') {
+            document.querySelectorAll('.hindi').forEach(el => el.style.display = 'revert');
+            document.querySelectorAll('.english').forEach(el => el.style.display = 'none');
+            document.getElementById('btn-hindi').classList.add('active');
+            document.getElementById('btn-english').classList.remove('active');
+            document.documentElement.lang = 'hi';
+        } else {
+            document.querySelectorAll('.hindi').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.english').forEach(el => el.style.display = 'revert');
+            document.getElementById('btn-english').classList.add('active');
+            document.getElementById('btn-hindi').classList.remove('active');
+            document.documentElement.lang = 'en';
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay - Hotel Sandwas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+.nav-bar {
+            max-width: 550px;
+            margin: 0 auto 15px;
+            display: flex;
+            gap: 10px;
+        }
+.nav-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255,255,255,0.95);
+            color: #1e3a8a;
+            border: 2px solid white;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+.nav-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+.container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+        }
+.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+.form-section { display: block; }
+.success-section { display: none; text-align: center; padding: 40px 20px; }
+.success-section.active { display: block; }
+.form-section.hidden { display: none; }
+
+.success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+.success-title {
+            color: #22c55e;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+.success-text {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+.booking-id-box {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #0f172a;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: 900;
+            font-size: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(245,158,11,0.5);
+        }
+
+.booking-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+.detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+        }
+.detail-row:last-child {
+            border-bottom: none;
+            font-weight: 800;
+            color: #1e3a8a;
+            font-size: 18px;
+        }
+
+.form-group { margin-bottom: 18px; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: #333;
+            font-size: 15px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30,58,138,0.1);
+        }
+
+.info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+.booking-fee-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #1e3a8a;
+            text-align: center;
+        }
+.fee-amount {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin: 10px 0;
+        }
+
+.qr-section {
+            text-align: center;
+            margin: 20px 0;
+            padding: 25px;
+            background: #f9f9f9;
+            border: 2px dashed #1e3a8a;
+            border-radius: 15px;
+        }
+.qr-section img {
+            max-width: 240px;
+            margin: 15px auto;
+            border: 8px solid white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+.upi-link {
+            display: inline-block;
+            margin: 12px 0;
+            padding: 14px 35px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+.upi-link:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+.checkbox-group {
+            display: flex;
+            align-items: start;
+            margin: 20px 0;
+            padding: 18px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+.checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 3px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #f59e0b;
+        }
+.checkbox-group label {
+            font-weight: 700;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30,58,138,0.4);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+.btn-secondary {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+.btn-secondary:hover {
+            background: #5a6268;
+        }
+
+.error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+            border-left: 4px solid #dc3545;
+            font-weight: 700;
+        }
+.error.show {
+            display: block;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+.whatsapp-box {
+            background: #25D366;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+        }
+.whatsapp-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+.loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+.loading.active {
+            display: block;
+        }
+.spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1e3a8a;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-btn">🏠 Home</a>
+        <a href="gallery.html" class="nav-btn">🖼️ Gallery</a>
+        <a href="details.html" class="nav-btn">ℹ️ Details</a>
+    </div>
+
+    <div class="container">
+        <!-- FORM SECTION -->
+        <div class="form-section" id="formSection">
+            <h1>🏡 Book Your Stay</h1>
+            <p class="subtitle">Hotel Sandwas, Kotkhai</p>
+
+            <div class="info-box">
+                <strong>📌 Note:</strong> Pay ₹500 per person advance to confirm booking. Remaining room + food charges will be discussed on WhatsApp. Traditional Himachali food available.
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="10 digit number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email ID</label>
+                    <input type="email" id="email" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label>Check-in Date *</label>
+                    <input type="date" id="checkin" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Check-out Date *</label>
+                    <input type="date" id="checkout" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Persons *</label>
+                    <select id="persons" required>
+                        <option value="1">1 Person</option>
+                        <option value="2" selected>2 Persons</option>
+                        <option value="3">3 Persons</option>
+                        <option value="4">4 Persons</option>
+                        <option value="5">5 Persons</option>
+                        <option value="6">6 Persons</option>
+                        <option value="7">7 Persons</option>
+                        <option value="8">8 Persons</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Type *</label>
+                    <select id="roomType" required>
+                        <option value="Deluxe Room">Deluxe Room</option>
+                        <option value="Mountain View Room">Mountain View Room</option>
+                        <option value="Family Cottage">Family Cottage</option>
+                        <option value="Premium Suite">Premium Suite</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Special Requirements</label>
+                    <textarea id="message" rows="3" placeholder="Bonfire, Traditional food, Site visit etc."></textarea>
+                </div>
+
+                <div class="booking-fee-box">
+                    <h3 style="color: #1e3a8a; margin-bottom: 10px;">💰 Booking Advance</h3>
+                    <div class="fee-amount">₹<span id="totalFee">1000</span></div>
+                    <div style="font-size: 14px; color: #555;">₹500 × <span id="personCount">2</span> Persons</div>
+                </div>
+
+                <div class="qr-section" id="qrSection">
+                    <h3 style="color: #1e3a8a; margin-bottom: 8px;">📱 Scan & Pay ₹<span id="qrAmount">1000</span></h3>
+                    <img id="qrImage" src="" alt="UPI QR Code">
+                    <br>
+                    <a id="upiLink" href="#" class="upi-link">💳 Pay via UPI App</a>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">UPI ID: 8580445655@ptsbi</p>
+                </div>
+
+                <div class="whatsapp-box">
+                    <p style="margin-bottom: 8px;">❓ For Package Details</p>
+                    <a href="https://wa.me/918580445655?text=Hi,%20Booking%20details%20for%20Sandwas" target="_blank">
+                        📱 WhatsApp: +91 8580445655
+                    </a>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="paymentDone" required>
+                    <label for="paymentDone">I have paid ₹<span id="checkAmount">1000</span> advance *</label>
+                </div>
+
+                <div class="error" id="errorMsg">❌ Error! Please contact us on WhatsApp: +91 8580445655</div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p style="color: #666; font-weight: 600;">Processing your booking...</p>
+                </div>
+
+                <button type="submit" id="submitBtn">✅ Confirm Booking</button>
+            </form>
+        </div>
+
+        <!-- SUCCESS SECTION -->
+        <div class="success-section" id="successSection">
+            <div class="success-icon">🎉</div>
+            <div class="success-title">Booking Confirmed!</div>
+            <div class="booking-id-box" id="bookingIdBox">Booking ID: #SWD000000</div>
+            <div class="success-text">
+                Your booking request has been received successfully.<br>
+                We will contact you on WhatsApp/Call within 2 hours.
+            </div>
+
+            <div class="booking-details" id="bookingDetails"></div>
+
+            <button onclick="newBooking()" class="btn-secondary">➕ New Booking</button>
+            <button onclick="window.location.href='index.html'">🏠 Back to Home</button>
+            <button onclick="window.location.href='gallery.html'" style="background: #17a2b8;">
+                🖼️ View Gallery
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // TERI NAYI GOOGLE APPS SCRIPT URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHdAMLoIhRnGw25hkeUu2CPgpZa0W51rQfqarnZwBvs8l_IzC-6nxlkrTDoizOl95k8A/exec';
+
+        const UPI_ID = '8580445655@ptsbi';
+        const MERCHANT_NAME = 'Hotel Sandwas';
+        const BOOKING_FEE_PER_PERSON = 500;
+
+        const form = document.getElementById('bookingForm');
+        const formSection = document.getElementById('formSection');
+        const successSection = document.getElementById('successSection');
+        const checkin = document.getElementById('checkin');
+        const checkout = document.getElementById('checkout');
+        const persons = document.getElementById('persons');
+        const loading = document.getElementById('loading');
+
+        // Set min dates
+        const today = new Date().toISOString().split('T')[0];
+        checkin.min = today;
+        checkout.min = today;
+
+        // Event listeners
+        persons.addEventListener('change', updateFee);
+        checkin.addEventListener('change', () => {
+            checkout.min = checkin.value;
+            if (checkout.value && checkout.value <= checkin.value) {
+                const nextDay = new Date(checkin.value);
+                nextDay.setDate(nextDay.getDate() + 1);
+                checkout.value = nextDay.toISOString().split('T')[0];
+            }
+        });
+
+        function updateFee() {
+            const personCount = parseInt(persons.value);
+            const totalFee = BOOKING_FEE_PER_PERSON * personCount;
+            document.getElementById('personCount').textContent = personCount;
+            document.getElementById('totalFee').textContent = totalFee;
+            document.getElementById('qrAmount').textContent = totalFee;
+            document.getElementById('checkAmount').textContent = totalFee;
+
+            const upiURL = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${totalFee}&cu=INR&tn=${encodeURIComponent('Booking Advance')}`;
+            const qrAPI = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiURL)}`;
+            document.getElementById('qrImage').src = qrAPI;
+            document.getElementById('upiLink').href = upiURL;
+        }
+
+        // Form submit
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Validation
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const checkinVal = checkin.value;
+            const checkoutVal = checkout.value;
+            const personsVal = persons.value;
+            const roomType = document.getElementById('roomType').value;
+            const paymentDone = document.getElementById('paymentDone').checked;
+
+            if (!name ||!phone ||!checkinVal ||!checkoutVal ||!personsVal ||!roomType) {
+                errorMsg.textContent = '❌ Error! Please fill all required fields.';
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 3000);
+                return;
+            }
+
+            if (!paymentDone) {
+                errorMsg.textContent = '❌ Error! Please confirm payment first.';
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 3000);
+                return;
+            }
+
+            // Show loading
+            submitBtn.disabled = true;
+            loading.classList.add('active');
+            errorMsg.classList.remove('show');
+
+            const formData = {
+                name: name,
+                phone: phone,
+                email: document.getElementById('email').value || 'Not Provided',
+                checkin: checkinVal,
+                checkout: checkoutVal,
+                persons: personsVal,
+                roomType: roomType,
+                bookingFee: `₹${BOOKING_FEE_PER_PERSON * parseInt(personsVal)}`,
+                message: document.getElementById('message').value || 'No special request'
+            };
+
+            try {
+                // Submit to Google Sheet
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(formData)
+                });
+
+                // Generate Booking ID for display
+                const bookingId = 'SWD' + new Date().getTime().toString().slice(-6);
+
+                // Show success
+                showSuccess(formData, bookingId);
+
+            } catch (error) {
+                errorMsg.textContent = '❌ Error! Please contact us on WhatsApp: +91 8580445655';
+                errorMsg.classList.add('show');
+                submitBtn.disabled = false;
+                loading.classList.remove('active');
+            }
+        });
+
+        function showSuccess(data, bookingId) {
+            formSection.classList.add('hidden');
+            successSection.classList.add('active');
+
+            const nights = Math.ceil((new Date(data.checkout) - new Date(data.checkin)) / (1000 * 60 * 60 * 24));
+
+            document.getElementById('bookingIdBox').textContent = `Booking ID: #${bookingId}`;
+
+            document.getElementById('bookingDetails').innerHTML = `
+                <div class="detail-row"><span>Name:</span><span>${data.name}</span></div>
+                <div class="detail-row"><span>Phone:</span><span>${data.phone}</span></div>
+                <div class="detail-row"><span>Email:</span><span>${data.email}</span></div>
+                <div class="detail-row"><span>Check-in:</span><span>${data.checkin}</span></div>
+                <div class="detail-row"><span>Check-out:</span><span>${data.checkout}</span></div>
+                <div class="detail-row"><span>Nights:</span><span>${nights}</span></div>
+                <div class="detail-row"><span>Persons:</span><span>${data.persons}</span></div>
+                <div class="detail-row"><span>Room Type:</span><span>${data.roomType}</span></div>
+                <div class="detail-row"><span>Requirements:</span><span>${data.message}</span></div>
+                <div class="detail-row"><span>Advance Paid:</span><span>${data.bookingFee}</span></div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function newBooking() {
+            formSection.classList.remove('hidden');
+            successSection.classList.remove('active');
+            form.reset();
+            document.getElementById('paymentDone').checked = false;
+            updateFee();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial setup
+        checkin.value = today;
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        checkout.value = tomorrow.toISOString().split('T')[0];
+        updateFee();
+    </script>
+</body>
+</html>

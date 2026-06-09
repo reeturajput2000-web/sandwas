@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Sandwas Gallery - Fixed</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); min-height: 100vh; }
+       .header { background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); color: white; padding: 40px 20px; text-align: center; }
+       .header h1 { font-size: 38px; margin-bottom: 10px; }
+       .header p { font-size: 16px; opacity: 0.95; }
+       .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
+       .nav-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+       .nav-btn { padding: 14px 30px; background: white; color: #1e3a8a; border-radius: 12px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: 0.3s; }
+       .nav-btn:hover { transform: translateY(-3px); }
+       .filters { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+       .filter-btn { padding: 14px 28px; border: 2px solid white; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border-radius: 30px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 15px; }
+       .filter-btn.active,.filter-btn:hover { background: white; color: #1e3a8a; transform: scale(1.05); }
+       .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+       .gallery-item { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); cursor: pointer; transition: 0.4s; background: white; display: none; }
+       .gallery-item.show { display: block; animation: fadeInUp 0.5s; }
+       .gallery-item:hover { transform: translateY(-10px) scale(1.02); }
+       .gallery-item img { width: 100%; height: 280px; object-fit: cover; display: block; background: #e0e0e0; }
+       .gallery-item .info { padding: 20px; }
+       .gallery-item h3 { color: #2c5530; font-size: 17px; margin-bottom: 8px; font-weight: 700; }
+       .gallery-item p { color: #666; font-size: 14px; }
+       
+       /* POPUP CSS - FIXED */
+       #popupModal {display: none; position: fixed; z-index: 9999; padding-top: 50px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.96); overflow-y: auto;}
+       .popup-content {margin: auto; display: block; max-width: 90%; max-height: 80vh; border-radius: 10px; box-shadow: 0 0 60px rgba(245,158,11,0.6); border: 5px solid #f59e0b; animation: zoomIn 0.4s;}
+       #popupCaption {margin: auto; display: block; width: 85%; text-align: center; color: #fff; padding: 25px 15px; font-size: 18px; font-weight: 600; line-height: 1.7;}
+       .popup-close {position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 50px; font-weight: bold; transition: 0.3s; cursor: pointer; z-index: 10000;}
+       .popup-close:hover {color: #f59e0b; transform: rotate(90deg);}
+       .whatsapp-btn {display: inline-block; background: #25D366; color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 15px;}
+       
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏔️ Hotel Sandwas Gallery</h1>
+        <p>बर्फीले पहाड़ों में आपका घर | 40 Photos - पूरी कहानी</p>
+    </div>
+
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-btn">🏠 Home</a>
+            <a href="booking.html" class="nav-btn">📅 Book Now</a>
+            <a href="https://wa.me/918580445655" class="nav-btn">💬 WhatsApp</a>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">सभी 40</button>
+            <button class="filter-btn" onclick="filterGallery('prakriti', this)">प्रकृति 10</button>
+            <button class="filter-btn" onclick="filterGallery('khana', this)">पारंपरिक खाना 10</button>
+            <button class="filter-btn" onclick="filterGallery('culture', this)">पहाड़ी कल्चर 10</button>
+            <button class="filter-btn" onclick="filterGallery('snow', this)">Snow Tourism 10</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <!-- प्रकृति 10 -->
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_01.jpg', '📍 <b>प्रकृति 1: संदवास सबसे छोटा झरना</b><br><br>🌊 <b>ऊंचाई:</b> 30 फीट ऊंचा कुदरती झरना -  Krabba Mini Waterfall <br>📍 <b>Location:</b> Hotel Sandwas से 2 Km Trek करके<br>🗓️ <b>Best Time:</b> July-October - पूरा बहाव रहता है<br>🎯 <b>Activities:</b> Trekking, Photography, Picnic, Meditation<br>🌈 <b>Special:</b> धूप में Rainbow बनता है, चारों तरफ Deodar के जंगल')"><img src="images/gallery/prakriti_01.jpg" alt="झरना"><div class="info"><h3>📍 प्रकृति 1: संदवास बड़ा झरना</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_02.jpg', '🍄 <b>प्रकृति 2: गुच्छी/डूंगलू मशरूम जंगल</b><br><br>🌟 <b>Local Name:</b> गुच्छी, डूंगलू, Gucchi<br>💰 <b>Price:</b> ₹7,000 - ₹8,000 Per Kg<br>🏆 <b>Title:</b> Himalayan Black Gold - दुनिया की सबसे महंगी सब्जी<br>📅 <b>Season:</b> March-April में सिर्फ हिमालय के Deodar-Pine जंगलों में उगती है<br>✅ <b>12 महीने Available:</b> Fresh + सुखी गुच्छी से 12 महीने सब्जी बनती है<br><br>💪 <b>फायदे:</b> Immunity Booster, Anti-Cancer, Diabetes Control, Heart Health')"><img src="images/gallery/prakriti_02.jpg" alt="डूंगलू"><div class="info"><h3>📍 प्रकृति 2: गुच्छी/डूंगलू जंगल</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_03.jpg', '🧘 <b>प्रकृति 3: Meditation Point</b><br><br>एक शांत स्थान, चारों तरफ ऊंचे-ऊंचे Deodar और Pine के घने पेड़। नीचे हरी घास का कालीन। सुबह चिड़ियों की चहचहाहट, ठंडी साफ हवा। यहाँ बैठते ही मन का सारा तनाव गायब। Pure Oxygen, Natural Peace।<br><br>📍 <b>Location:</b> Homestay से 500m<br>⏰ <b>Best Time:</b> सुबह 5-7 AM और शाम 5-7 PM')"><img src="images/gallery/prakriti_03.jpg" alt="Meditation"><div class="info"><h3>📍 प्रकृति 3: Meditation Point</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_04.jpg', '🌲 <b>प्रकृति 4: Deodar जंगल ट्रेल</b><br><br>🌳 <b>पेड़:</b> Deodar, Pine, Oak के घने जंगल<br>🦅 <b>Bird Watching:</b> Himalayan Monal, Woodpecker दिखते हैं<br>🥾 <b>Trek:</b> 3 Km का Nature Trail<br>💨 <b>Air:</b> Pure Oxygen, City Pollution से Free')"><img src="images/gallery/prakriti_04.jpg" alt="जंगल"><div class="info"><h3>📍 प्रकृति 4: Deodar जंगल ट्रेल</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_05.jpg', '🍎 <b>प्रकृति 5: Apple Orchard - Kotkhai की पहचान</b><br><br>🍎 <b>Variety:</b> Royal Delicious, Golden, Red Chief - दुनिया के सबसे मीठे और रसीले सेब<br>📅 <b>Season:</b> September-October में पेड़ लाल सेबों से लदे रहते हैं<br>🙌 <b>Activity:</b> Guest खुद पेड़ से ताजे सेब तोड़ सकते हैं<br>📍 <b>Location:</b> Hotel Sandwas के चारों तरफ 50+ Organic Apple Orchard<br>🎁 <b>Special:</b> हर Guest को Complimentary Fresh Apple देते हैं। 100% Organic')"><img src="images/gallery/prakriti_05.jpg" alt="Orchard"><div class="info"><h3>📍 प्रकृति 5: Apple Orchard</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_06.jpg', '🌄 <b>प्रकृति 6: Sunrise Point - 360° Himalayan View</b><br><br>⏰ <b>Time:</b> सुबह 5:30 AM। Hotel से 15 Min Trek<br>🏔️ <b>View:</b> बर्फ से ढके पहाड़ों पर सूरज की पहली किरण - Golden Hour<br>☕ <b>Experience:</b> गरम चाय के साथ Sunrise - जिंदगी भर याद रहेगा')"><img src="images/gallery/prakriti_06.jpg" alt="Sunrise"><div class="info"><h3>📍 प्रकृति 6: Sunrise Point</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_07.jpg', '🏞️ <b>प्रकृति 7: नदी घाटी - Crystal Clear Water</b><br><br>🎣 <b>Activity:</b> नदी किनारे Picnic, मछली पकड़ना, Stone Painting<br>💧 <b>Water:</b> बर्फ से पिघला हुआ शुद्ध पानी - पी सकते हो<br>📅 <b>Best Time:</b> April-June, September-October')"><img src="images/gallery/prakriti_07.jpg" alt="River"><div class="info"><h3>📍 प्रकृति 7: नदी घाटी</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_08.jpg', '🌸 <b>प्रकृति 8: Wild Flowers - March-April</b><br><br>🌺 <b>Types:</b> Rhododendron, Brahma Kamal, जंगली गुलाब। पूरा जंगल रंगीन<br>📸 <b>Photography:</b> Macro Photography के लिए Best<br>🌸 <b>Fragrance:</b> पूरे जंगल में फूलों की खुशबू')"><img src="images/gallery/prakriti_08.jpg" alt="Flowers"><div class="info"><h3>📍 प्रकृति 8: जंगली फूल</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_09.jpg', '🌅 <b>प्रकृति 9: Sunset Point - Evening Trek</b><br><br>⏰ <b>Time:</b> शाम 6 PM। पहाड़ों के पीछे सूरज डूबता है - Orange Sky<br>🔥 <b>Activity:</b> Bonfire, Music, Photography<br>💑 <b>Romantic:</b> Couples के लिए सबसे Romantic Spot')"><img src="images/gallery/prakriti_09.jpg" alt="Sunset"><div class="info"><h3>📍 प्रकृति 9: Sunset View</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="prakriti" onclick="openPopup('images/gallery/prakriti_10.jpg', '✨ <b>प्रकृति 10: Stargazing - Zero Light Pollution</b><br><br>🌌 <b>Experience:</b> Hotel की छत से Milky Way दिखती है। Telescope Free<br>🌑 <b>Best Time:</b> New Moon रात - सबसे ज्यादा तारे<br>🔭 <b>Activity:</b> रात 9 PM के बाद Guide के साथ Stargazing Session')"><img src="images/gallery/prakriti_10.jpg" alt="Stars"><div class="info"><h3>📍 प्रकृति 10: तारों भरी रात</h3><p>Click करें →</p></div></div>
+
+            <!-- खाना 10 -->
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_01.jpg', '🍄 <b>खाना 1: गुच्छी/डूंगलू की सब्जी</b><br><br>💰 <b>Price:</b> ₹1,000 - ₹1,500 Per Plate<br>😋 <b>Taste:</b> Meaty, Earthy, Nutty Flavour - Non-Veg जैसा Taste<br>👨‍🍳 <b>Cooking:</b> देसी घी, प्याज, टमाटर, पहाड़ी मसाले में बनती है<br>✅ <b>Available:</b> 12 महीने - सुखी गुच्छी से बनाते हैं<br><br>ये गुच्छी/डूंगलू की सब्जी है और काफी स्वादिष्ट होती है।')"><img src="images/gallery/khana_01.jpg" alt="डूंगलू"><div class="info"><h3>🍄 खाना 1: गुच्छी/डूंगलू की सब्जी</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_02.jpg', '🍲 <b>खाना 2: Siddu - Himachal की शान</b><br><br>💰 <b>Price:</b> ₹150 - ₹250 Per Piece<br>🍞 <b>क्या है:</b> गेहूं के आटे से बना Steamed Bread - Himachal की सबसे Famous Dish। अंदर अखरोट, पोस्ता, खसखस की Stuffing<br>🥄 <b>कैसे खाते हैं:</b> गरम-गरम Siddu को देसी घी में डुबोकर खाते हैं। साथ में पुदीना-अखरोट की Chutney<br>😋 <b>Taste:</b> Soft, Fluffy, Nutty Flavour। घी के साथ मुँह में घुल जाता है<br>❄️ <b>Special:</b> सर्दियों में सबसे ज्यादा बनता है। Body को गरम रखता है<br>💪 <b>Benefits:</b> अखरोट से Brain Power, देसी घी से Energy। 100% Healthy<br>🏠 <b>Hotel Sandwas में:</b> हर Guest को Fresh Siddu, देसी घी और Chutney के साथ Serve करते हैं')"><img src="images/gallery/khana_02.jpg" alt="Siddu"><div class="info"><h3>🍲 खाना 2: Siddu</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_03.jpg', '🍛 <b>खाना 3: Madra - Chamba Special</b><br><br>🫘 <b>क्या है:</b> Rajma/Chana को दही में पकाते हैं<br>😋 <b>Taste:</b> Tangy, Creamy, Rich Flavour<br>🍚 <b>कैसे खाते हैं:</b> चावल के साथ')"><img src="images/gallery/khana_03.jpg" alt="Madra"><div class="info"><h3>🍛 खाना 3: Madra</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_04.jpg', '🐟 <b>खाना 4: Trout Fish Curry</b><br><br>🎣 <b>क्या है:</b> पहाड़ी नदी की ताजी Trout मछली<br>😋 <b>Taste:</b> Fresh, Non-Fishy, Soft<br>💪 <b>Benefits:</b> Omega-3, Protein Rich')"><img src="images/gallery/khana_04.jpg" alt="Fish"><div class="info"><h3>🐟 खाना 4: Trout Fish Curry</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_05.jpg', '🍯 <b>खाना 5: देसी जंगली शहद</b><br><br>💰 <b>Price:</b> ₹800 - ₹1,200 Per Kg<br>🐝 <b>क्या है:</b> Natural रूप से जंगलों से लाया हुआ शहद<br>🌿 <b>Special:</b> जड़ी-बूटियों के फूलों से मधुमक्खियों ने बनाया<br>😋 <b>Taste:</b> Thick, Dark, Rich Flavour<br>💪 <b>Benefits:</b> Immunity Booster, Cold-Cough में फायदेमंद<br>✅ <b>Pure:</b> 100% Natural - कोई मिलावट नहीं')"><img src="images/gallery/khana_05.jpg" alt="Honey"><div class="info"><h3>🍯 खाना 5: देसी जंगली शहद</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_06.jpg', '🍲 <b>खाना 6: मक्की की रोटी + सरसों का साग</b><br><br>💰 <b>Price:</b> ₹200 - ₹300 Per Plate<br>❄️ <b>Winter Special:</b> ताजी मक्की का आटा, सरसों का साग, सफेद मक्खन<br>🔥 <b>Hotel:</b> चूल्हे पर बनती है - असली पहाड़ी स्वाद<br>🥄 <b>साथ में:</b> गुड़, देसी घी, मूली का अचार<br>💪 <b>Benefits:</b> सर्दियों में Body को गरम रखता है। Iron + Calcium भरपूर')"><img src="images/gallery/khana_06.jpg" alt="Makki"><div class="info"><h3>🍲 खाना 6: मक्की रोटी + साग</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_07.jpg', '🍛 <b>खाना 7: पहाड़ी राजमा-चावल</b><br><br>💰 <b>Price:</b> ₹180 - ₹250 Per Plate<br>🌱 <b>खासियत:</b> लोकल पहाड़ी राजमा - छोटे दाने, ज्यादा स्वाद<br>👨‍🍳 <b>Cooking:</b> देसी घी में जीरा-हींग का तड़का, पहाड़ी मसाले<br>🍚 <b>साथ में:</b> बासमती चावल, अनारदाना चटनी, प्याज<br>🏠 <b>Hotel:</b> रोज ताजा बनता है - Guest की Demand पर')"><img src="images/gallery/khana_07.jpg" alt="Rajma"><div class="info"><h3>🍛 खाना 7: पहाड़ी राजमा</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_08.jpg', '🎃 <b>खाना 8: कद्दू की सब्जी - मीठी-नमकीन</b><br><br>💰 <b>Price:</b> ₹120 - ₹180 Per Plate<br>👨‍🍳 <b>Style:</b> पहाड़ी Style - हल्की मीठी, देसी मसाले<br>🌾 <b>Hotel:</b> रोज ताजी सब्जी खेत से<br>😋 <b>Taste:</b> हल्की मीठी, मसालेदार। रोटी-चावल दोनों के साथ Best<br>👁️ <b>Benefits:</b> Vitamin A भरपूर, आँखों के लिए फायदेमंद')"><img src="images/gallery/khana_08.jpg" alt="Kaddu"><div class="info"><h3>🍲 खाना 8: कद्दू की सब्जी</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_09.jpg', '🌿 <b>खाना 9: लिंगड़ी - जंगली Fern</b><br><br>💰 <b>Price:</b> ₹200 - ₹300 Per Plate<br>📅 <b>Season:</b> March-April में जंगल में उगती है<br>😋 <b>Taste:</b> हल्की कड़वी, बहुत Healthy। पहाड़ी लोगों की Favourite<br>👨‍🍳 <b>Cooking:</b> आलू के साथ देसी मसालों में भूनते हैं<br>🩸 <b>Benefits:</b> Iron, Calcium भरपूर। खून बढ़ाती है<br>🏠 <b>Hotel:</b> Season में Fresh मिलती है, Off-Season में सुखी हुई')"><img src="images/gallery/khana_09.jpg" alt="Lingri"><div class="info"><h3>🍲 खाना 9: लिंगड़ी सब्जी</h3><p>Click करें →</p></div></div>
+            
+            <div class="gallery-item show" data-category="khana" onclick="openPopup('images/gallery/khana_10.jpg', '🍑 <b>खाना 10: चुल्ली - सूखी खुबानी</b><br><br>💰 <b>Price:</b> ₹400 - ₹600 Per Kg<br>🌳 <b>क्या है:</b> पहाड़ी खुबानी को सुखाकर बनाते हैं<br>🍴 <b>Use:</b> नाश्ते में, Chutney में, मीठे में। Vitamin से भरपूर<br>😋 <b>Taste:</b> मीठी-खट्टी, Chewy Texture<br>✨ <b>Benefits:</b> Vitamin A, C, E। Skin के लिए Best<br>🏠 <b>Hotel:</b> Guest को Welcome Drink के साथ देते हैं')"><img src="images/gallery/khana_10.jpg" alt="Chulli"><div class="info"><h3>🍲 खाना 10: चुल्ली - खुबानी</h3><p>Click करें →</p></div></div>
+
+            <!-- Culture 10 -->
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_01.jpg', '🛕 <b>कल्चर 1: Dev Vishnu Mathloda जी मंदिर - Devkanda</b><br><br>🙏 <b>Dev Vishnu Mathloda जी Siraj क्षेत्र के सबसे बड़े देवता और भगवान Vishnu के अवतार माने जाते हैं।</b><br>📍 <b>क्षेत्र:</b> सातहारी क्षेत्र के आराध्य देव। पहले चौदह हारियों के देवता थे। लाखों श्रद्धालु मानते हैं<br>🛕 <b>मुख्य स्थान:</b> Devkanda में मुख्य मंदिर और वास्तविक निवास। ये Photo उसी पवित्र स्थान का है<br>🚶 <b>देवलियाँ:</b> दिन में 2-3 बार। देवता गाड़ी में नहीं, कंधों पर उठाकर ले जाते हैं<br>👑 <b>स्वर्ण रथ:</b> पूरी तरह सोने का बना रथ<br>🥾 <b>Location:</b> Shatadhar से 2-2.5 Km पैदल Tracking करके<br>🌲 <b>प्राकृतिक सौंदर्य:</b> चारों तरफ देवदार के घने पेड़। अद्भुत शांति<br>🙏 <b>श्रद्धा:</b> दूर-दूर से श्रद्धालु आते हैं। सच्चे मन से मांगी मुराद पूरी होती है')"><img src="images/gallery/culture_01.jpg" alt="Temple"><div class="info"><h3>🛕 कल्चर 1: Dev Vishnu Mathloda जी</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/vishnu-matloda-palkhi.jpg', '👑 <b>कल्चर 2: श्री विष्णु मतलोडा जी - सिराज के राजा</b><br><br>📍 <b>क्षेत्र:</b> पूरे सिराज क्षेत्र के आराध्य देव<br>⚜️ <b>इतिहास:</b> पहले चौदह हरि के देवता थे, अब सात हरि के देवता<br>✨ <b>विशेषता:</b> रथ पूर्णतः सोने से निर्मित, भव्य एवं दिव्य<br>🙏 <b>मान्यता:</b> सिराज क्षेत्र की सभी देव परंपराओं के सर्वोच्च देवता<br>🎭 <b>उत्सव:</b> सिराज क्षेत्र सभी बड़े मेलों में विशेष पूजा<br>🌟 <b>आशीर्वाद:</b> इनके दर्शन मात्र से सभी मनोकामनाएं पूर्ण होती हैं')"><img src="images/gallery/vishnu-matloda-palkhi.jpg" alt="श्री विष्णु मतलोडा जी"><div class="info"><h3>👑 कल्चर 2: श्री विष्णु मतलोडा जी</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_03.jpg', '🎭 <b>कल्चर 3: Thachi Fagli - श्री देव Bittu Narayan जी</b><br><br>📍 <b>स्थान:</b> Thachi Bus Stand के पास - Hotel Sandwas का Main Location। यहीं से फागली की शुरुआत होती है<br>📅 <b>कब होती है:</b> हर 3 साल बाद। लगातार 9 दिन तक चलती है<br>🛕 <b>देवता:</b> श्री देव Bittu Narayan जी की फागली है। इन्हें Siraj क्षेत्र का मुख्य देवता माना जाता है<br><br>📜 <b>प्राचीन इतिहास - 9 साल की फागली:</b><br>पुराने समय में ये फागली कई बार 9-9 साल तक लगातार चलती थी। Thachi से शुरू होकर पूरे देश भर में जाती थी - उत्तरी-पूर्वी राज्यों तक। लोग पैदल चलते थे। लोग घर-बार छोड़कर 9 साल तक फागली के साथ चलते थे। ये अपने आप में एक ऐतिहासिक संस्कृति है<br><br>🎭 <b>वेशभूषा:</b> लकड़ी के मुखौटे, लंबी दाढ़ी, रंग-बिरंगे वस्त्र। ये देवरूप गाँव-गाँव नाचते हैं और आशीर्वाद देते हैं<br><br>🙏 <b>मान्यता:</b> बुराई, बीमारी, बुरी आत्माओं को गाँव से भगाने का त्योहार। Mask पहने लोग उस समय भगवान का रूप माने जाते हैं<br>🏠 <b>Experience:</b> Hotel Sandwas से Thachi Bus Stand 10 Km दूर हैं<br>📅 <b>अगली फागली:</b> अपने Host से पूछें - 3 साल में एक बार का मौका Miss मत करना')"><img src="images/gallery/culture_03.jpg" alt="Festival"><div class="info"><h3>🎭 कल्चर 3: Thachi Fagli</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_04.jpg', '🐘 <b>कल्चर 4: देव चंढोही जी मंदिर - Silawar</b><br><br>🙏 <b>मान्यता:</b> गाँव संदवास और शलवाड के आराध्य देव। दोनों गाँवों के कुलदेवता<br>📍 <b>स्थान:</b> Silawar गाँव में स्थित। Hotel Sandwas से सिर्फ 5-10 मिनट का पैदल Track<br>🥾 <b>रास्ता:</b> पहाड़ी पगडंडी से होकर जाते हैं - Deodar के पेड़, ठंडी हवा, शांति<br><br>❄️ <b>Winter में मंदिर का स्वर्ग जैसा रूप:</b><br>December-February में पूरा मंदिर 3-4 फीट बर्फ से ढक जाता है। सफेद चादर, Kath-Kuni Style मंदिर, नीला आसमान। बर्फ में मंदिर के आसपास अद्भुत शांति। यहाँ बैठकर ध्यान लगाने का अलग ही आनंद है<br><br>🔥 <b>भद्र मास का प्रसिद्ध हूम - गणेश चतुर्थी मेला:</b><br>📅 <b>कब होता है:</b> भाद्रपद महीने में, गणेश चतुर्थी के दिन। रात को भव्य हूम का आयोजन<br>👥 <b>मेला:</b> दूर-दूर से हजारों लोग आते हैं। इसे हूम बोला जाता है<br>🔥 <b>क्या होता है:</b> विशाल हवन कुंड में देसी घी, जड़ी-बूटी से हूम। साथ में ढोल-नगाड़े, चनाई, देव नृत्य। पूरी रात देव संस्कृति की परंपराएँ देखने को मिलती हैं<br>🙏 <b>पगली परंपरा:</b> हूम के दौरान पगली निकाली जाती है। देवता के रथ के साथ गाँव की महिलाएं पारंपरिक गीत गाती हैं। पगली में देवता का आशीर्वाद लेकर पूरे गाँव में घुमाया जाता है<br>🍲 <b>खाना-प्रसाद:</b> हूम वाले दिन विशेष देसी खाना बनता है - मक्की की रोटी, सरसों का साग, सिड्डू, देसी घी, गुड़। ताजी सब्जी जैसे कद्दू, राजमा, आलू की सब्जी। सबको प्रसाद के रूप में बांटा जाता है। रात भर चूल्हे जलते हैं, सब मिलकर खाते हैं<br>✨ <b>मान्यता:</b> इस हूम से गाँव की सारी बुराई, बीमारी, नजर दोष दूर होती है। पगली के दर्शन से घर में सुख-शांति आती है<br>🏆 <b>प्रसिद्धि:</b> ये हूम बहुत प्रसिद्ध है। Siraj क्षेत्र का सबसे बड़ा धार्मिक आयोजन<br><br>📍 <b>Hotel Sandwas से Plan:</b><br>🥾 <b>Trek:</b> सुबह-शाम 5-10 Min का आसान पैदल रास्ता। बच्चे-बुजुर्ग सब जा सकते हैं<br>⭐ <b>Best Experience:</b> 1. Winter में बर्फ देखने जाओ 2. गणेश चतुर्थी पे रात का हूम, पगली और देसी खाना खाने जाओ<br>🤝 <b>हम करते हैं:</b> Guest को Guide के साथ मंदिर दर्शन, हूम मेले में ले जाते हैं
+			            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_05.jpg', '🏠 <b>कल्चर 5: Kath-Kuni House - 500 साल पुरानी तकनीक</b><br><br>🔨 <b>क्या है:</b> बिना कील के - पत्थर + लकड़ी। Earthquake Proof<br>🌡️ <b>Design:</b> सर्दियों में गर्म, गर्मियों में ठंडा। Natural Insulation<br>🏠 <b>Hotel:</b> हमारा Hotel भी काठ-कुनी Style में<br>💪 <b>Special:</b> 9.0 Magnitude का भूकंप भी झेल सकता है')"><img src="images/gallery/culture_05.jpg" alt="House"><div class="info"><h3>🏠 कल्चर 5: Kath-Kuni House</h3><p>Click करें →</p></div></div>
+						<div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/sapaihni-dhar.jpg', '🏔️ <b>सपैहणी धार: आध्यात्मिक ऊर्जा का केंद्र</b><br><br>📍 <b>Location:</b> विष्णु देव मथलोडा मंदिर से 200-300 मीटर दूर<br>🪂 <b>Adventure:</b> पैराग्लाइडिंग + हिमालयी Views का स्वर्ग<br>🙏 <b>पवित्र मान्यता:</b> जब देवताओं की शक्ति क्षीण होती है, तो वे इसी पवित्र धार पर आकर अपनी दिव्य ऊर्जा पुनः अर्जित करते हैं<br>🌲 <b>प्राकृतिक सौंदर्य:</b> चारों ओर देवदार के जंगल, बीच में हरा-भरा मैदान और असीम शांति<br>🏨 <b>Hotel Sandwas से:</b> सिर्फ 3 घंटे की दूरी - Guests को यहाँ Trek + Photo Session कराते हैं<br>✨ <b>Special:</b> मेले के समय रंग-बिरंगे परिधान + स्थानीय संस्कृति का जीवंत अनुभव<br><br>🎯 <b>Tourist के लिए:</b> आध्यात्मिक शांति और एडवेंचर एक साथ चाहिए तो सपैहणी धार जरूर आएं')"><img src="images/gallery/sapaihni-dhar.jpg" alt="सपैहणी धार"><div class="info"><h3>🏔️ सपैहणी धार</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_07.jpg', '🥁 <b>कल्चर 7: ढोल-नगाड़े + चनाई</b><br><br>🎉 <b>कब बजते:</b> देवता के आने पर, शादी में, हूम में<br>📢 <b>आवाज:</b> 5 Km दूर तक सुनाई देती है। पूरा माहौल भक्तिमय<br>🎺 <b>Instrument:</b> ढोल, नगाड़ा, करनाल, रणसिंघा, चनाई<br>🎵 <b>Experience:</b> Hotel में शाम को Live Performance')"><img src="images/gallery/culture_07.jpg" alt="Dhol"><div class="info"><h3>🥁 कल्चर 7: ढोल-नगाड़े</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_08.jpg', '🙏 <b>कल्चर 8: पगली परंपरा - देव आशीर्वाद यात्रा</b><br><br>👩‍👩‍👧‍👧 <b>क्या:</b> देवता के रथ के साथ महिलाएं गीत गाती हैं<br>🏠 <b>मान्यता:</b> पगली जिस घर जाती है, वहाँ सुख-शांति आती है<br>📅 <b>कब:</b> हूम, मेले, विशेष त्योहार पर<br>👁️ <b>दर्शन:</b> पगली के दर्शन मात्र से नजर दोष दूर होता है')"><img src="images/gallery/culture_08.jpg" alt="Pagli"><div class="info"><h3>🙏 कल्चर 8: पगली परंपरा</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_09.jpg', '🔥 <b>कल्चर 9: भद्र मास हूम - गणेश चतुर्थी</b><br><br>🔥 <b>क्या:</b> रात भर हवन, विशाल हवन कुंड, देसी घी<br>🥁 <b>साथ में:</b> ढोल, नगाड़े, चनाई, देव नृत्य, पगली<br>🍲 <b>प्रसाद:</b> मक्की रोटी, साग, सिड्डू, सब्जी, गुड़। हजारों लोग खाते हैं<br>✨ <b>मान्यता:</b> बुराई, बीमारी, नजर दोष दूर। Siraj का सबसे बड़ा आयोजन')"><img src="images/gallery/culture_09.jpg" alt="Hoom"><div class="info"><h3>🔥 कल्चर 9: भद्र मास हूम</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="culture" onclick="openPopup('images/gallery/culture_10.jpg', '🛕 <b>कल्चर 10: Shachi Mata - रक्षक देवी</b><br><br>📍 <b>स्थान:</b> Hotel के पास। पैदल 10 Min<br>🙏 <b>मान्यता:</b> सच्चे मन से मुराद पूरी होती है<br>🛡️ <b>Special:</b> क्षेत्र की रक्षक देवी। बुराई से बचाती हैं<br>🔔 <b>दर्शन:</b> रोज सुबह-शाम आरती होती है')"><img src="images/gallery/culture_10.jpg" alt="Shachi"><div class="info"><h3>🛕 कल्चर 10: Shachi Mata</h3><p>Click करें →</p></div></div>
+
+            <!-- Snow 10 -->
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_01.jpg', '❄️ <b>Snow 1: Snow Homestay</b><br><br>📅 <b>Season:</b> December-February - पूरा बर्फ<br>🪟 <b>Experience:</b> खिड़की से Snowfall देखो, गरम चाय पियो<br>⛄ <b>Activities:</b> Snowman, Snow Fight, Photography<br>🔥 <b>Heater:</b> हर कमरे में Heater + गरम कंबल')"><img src="images/gallery/snow_01.jpg" alt="Snow"><div class="info"><h3>❄️ Snow 1: Snow Homestay</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_02.jpg', '⛷️ <b>Snow 2: Snow Trekking</b><br><br>🥾 <b>क्या है:</b> बर्फ में Trek - Adventure<br>👢 <b>Gear:</b> Snow Boots, Jacket (हम देंगे)<br>📏 <b>Distance:</b> 2-3 Km का Trail<br>🧑‍🏫 <b>Guide:</b> Trained Local Guide साथ जाता है')"><img src="images/gallery/snow_02.jpg" alt="Trek"><div class="info"><h3>⛷️ Snow 2: Snow Trekking</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_03.jpg', '🔥 <b>Snow 3: Bonfire in Snow</b><br><br>🔥 <b>क्या है:</b> बर्फ में आग - गरम माहौल<br>🎵 <b>Activities:</b> Music, Dance, BBQ, Stories<br>⏰ <b>Time:</b> शाम 7-10 PM<br>🍢 <b>Food:</b> गरम-गरम पकौड़े, चाय, कॉफी')"><img src="images/gallery/snow_03.jpg" alt="Bonfire"><div class="info"><h3>🔥 Snow 3: Bonfire in Snow</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_04.jpg', '🏂 <b>Snow 4: Snow Sliding</b><br><br>🛷 <b>क्या है:</b> बर्फ पर फिसलना - मजा<br>👶 <b>Safe:</b> बच्चों के लिए भी Safe<br>🪧 <b>Gear:</b> Sledge Board (हम देंगे)<br>👨‍👩‍👧‍👦 <b>Fun:</b> पूरा परिवार एक साथ मजे करो')"><img src="images/gallery/snow_04.jpg" alt="Sliding"><div class="info"><h3>🏂 Snow 4: Snow Sliding</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_05.jpg', '🌨️ <b>Snow 5: Live Snowfall</b><br><br>📅 <b>कब:</b> December-February में कभी भी<br>✨ <b>Experience:</b> आसमान से बर्फ गिरती देखना - जादू जैसा<br>⏰ <b>Best Time:</b> सुबह-सुबह या देर रात<br>📸 <b>Photography:</b> Snowfall में Photo - Instagram Ready')"><img src="images/gallery/snow_05.jpg" alt="Snowfall"><div class="info"><h3>🌨️ Snow 5: Live Snowfall</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_06.jpg', '⛄ <b>Snow 6: Snow Man बनाओ</b><br><br>🎨 <b>Activity:</b> Guest खुद Snow Man बनाते हैं<br>🥕 <b>Material:</b> गाजर, कोयला, टोपी (हम देंगे)<br>🏆 <b>Contest:</b> Best Snow Man को Prize<br>📸 <b>Memory:</b> Photo लेकर जाओ - जिंदगी भर याद')"><img src="images/gallery/snow_06.jpg" alt="Snowman"><div class="info"><h3>⛄ Snow 6: Snow Man</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_07.jpg', '🎿 <b>Snow 7: Skiing Point</b><br><br>💰 <b>Price:</b> ₹500 - ₹1000 Per Hour<br>📍 <b>Location:</b> Hotel से 3 Km दूर Natural Slope<br>🎿 <b>Gear:</b> Ski, Boots, Helmet (Rent पर)<br>🧑‍🏫 <b>Training:</b> Beginner के लिए Instructor Available<br>✅ <b>Safety:</b> 100% Safe - Trained Staff')"><img src="images/gallery/snow_07.jpg" alt="Ski"><div class="info"><h3>🎿 Snow 7: Skiing Point</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_08.jpg', '🏘️ <b>Snow 8: बर्फीला गाँव View</b><br><br>❄️ <b>क्या है:</b> पूरा गाँव बर्फ से ढका - सफेद चादर<br>🏠 <b>View:</b> छतों पर 3-4 फीट बर्फ, पेड़ बर्फ से लदे<br>📸 <b>Photography:</b> Drone Shot जैसा View - Hotel की छत से<br>🇨🇭 <b>Experience:</b> Switzerland जैसी Feeling')"><img src="images/gallery/snow_08.jpg" alt="Village"><div class="info"><h3>🏘️ Snow 8: बर्फीला गाँव</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_09.jpg', '🛕 <b>Snow 9: बर्फ में मंदिर</b><br><br>❄️ <b>View:</b> Kath-Kuni मंदिर 3-4 फीट बर्फ में दबा<br>🧘 <b>शांति:</b> बर्फ में मंदिर के आसपास अद्भुत शांति<br>🙏 <b>Meditation:</b> यहाँ बैठकर ध्यान लगाने का अलग ही आनंद<br>📸 <b>Photo:</b> Most Instagrammable Spot')"><img src="images/gallery/snow_09.jpg" alt="Temple"><div class="info"><h3>🛕 Snow 9: बर्फ में मंदिर</h3><p>Click करें →</p></div></div>
+
+            <div class="gallery-item show" data-category="snow" onclick="openPopup('images/gallery/snow_10.jpg', '📸 <b>Snow 10: Snow Photoshoot</b><br><br>💰 <b>Price:</b> ₹1000 - ₹2000<br>📷 <b>क्या है:</b> Professional Photographer के साथ Snow Shoot<br>🧣 <b>Props:</b> Kinnauri Cap, Shawl, Umbrella (हम देंगे)<br>🖼️ <b>Photos:</b> 50+ Edited Photos + 1 Reel<br>📍 <b>Location:</b> Best Snow Spots पर Shoot')"><img src="images/gallery/snow_10.jpg" alt="Photo"><div class="info"><h3>📸 Snow 10: Snow Photoshoot</h3><p>Click करें →</p></div></div>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL HTML - 1 ही Modal सबके लिए -->
+    <div id="popupModal">
+        <span class="popup-close" onclick="closePopup()">&times;</span>
+        <img class="popup-content" id="popupImg">
+        <div id="popupCaption"></div>
+    </div>
+
+    <script>
+        // FILTER FUNCTION - FIXED EVENT ERROR
+        function filterGallery(category, btn) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.add('show');
+                } else {
+                    item.classList.remove('show');
+                }
+            });
+        }
+
+        // UNIVERSAL POPUP - 40 के 40 चलेंगे
+        function openPopup(imgSrc, captionText) {
+            var modal = document.getElementById("popupModal");
+            var modalImg = document.getElementById("popupImg");
+            var modalCaption = document.getElementById("popupCaption");
+            
+            modalImg.src = imgSrc;
+            modalCaption.innerHTML = captionText + `<br><a href="https://wa.me/918580445655?text=Namaste! ${captionText.substring(0,30)}... के बारे में जानकारी चाहिए" class="whatsapp-btn">💬 WhatsApp पर पूछें</a>`;
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePopup() {
+            document.getElementById("popupModal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // ESC KEY + OUTSIDE CLICK CLOSE
+        document.addEventListener('keydown', function(e) { if (e.key === "Escape") closePopup(); });
+        window.onclick = function(e) { if (e.target == document.getElementById("popupModal")) closePopup(); }
+    </script>
+
+</body>
+</html>

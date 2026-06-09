@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - Hotel Sandwas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+       .thank-you-card {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+       .success-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+       .thank-you-card h1 {
+            font-size: 42px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+       .thank-you-card.subtitle {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+       .booking-details {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+       .booking-details h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+       .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+       .detail-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: #667eea;
+            padding-top: 20px;
+        }
+       .detail-label { color: #2c3e50; font-weight: 600; }
+       .detail-value { color: #555; }
+       .next-steps {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: left;
+        }
+       .next-steps h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+       .next-steps ul {
+            list-style: none;
+            color: #856404;
+        }
+       .next-steps ul li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       .next-steps ul li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: 700;
+            font-size: 20px;
+        }
+       .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+       .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+       .btn-home { background: #667eea; color: white; }
+       .btn-home:hover { background: #764ba2; transform: translateY(-3px); }
+       .btn-whatsapp { background: #25D366; color: white; }
+       .btn-whatsapp:hover { background: #128C7E; transform: translateY(-3px); }
+       .btn-call { background: #FF3B30; color: white; }
+       .btn-call:hover { background: #D70015; transform: translateY(-3px); }
+       .footer-text {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+            color: #666;
+            font-size: 14px;
+        }
+       .footer-text strong { color: #2c3e50; }
+       .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 25px; right: 25px; background-color: #25D366; color: #FFF; border-radius: 50px; text-align: center; font-size: 35px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102, 0); } 100% { box-shadow: 0 0 rgba(37,211,102, 0); } }
+        @media (max-width: 768px) {.thank-you-card { padding: 40px 25px; }.thank-you-card h1 { font-size: 32px; }.success-icon { font-size: 70px; }.action-buttons { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/918580445655?text=Booking%20Confirmed" class="whatsapp-float" target="_blank">💬</a>
+
+    <div class="thank-you-card">
+        <div class="success-icon">✅</div>
+        <h1>Booking Confirmed!</h1>
+        <p class="subtitle">धन्यवाद! आपकी Booking सफलतापूर्वक हो गई है</p>
+
+        <div class="booking-details">
+            <h3>📋 Your Booking Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Name:</span>
+                <span class="detail-value" id="bookName">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Phone:</span>
+                <span class="detail-value" id="bookPhone">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Email:</span>
+                <span class="detail-value" id="bookEmail">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Check-in:</span>
+                <span class="detail-value" id="bookCheckin">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Check-out:</span>
+                <span class="detail-value" id="bookCheckout">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Room Type:</span>
+                <span class="detail-value" id="bookRoom">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Guests:</span>
+                <span class="detail-value" id="bookGuests">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Nights:</span>
+                <span class="detail-value" id="bookNights">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Total Amount:</span>
+                <span class="detail-value" id="bookTotal">₹0</span>
+            </div>
+        </div>
+
+        <div class="next-steps">
+            <h4>📌 Next Steps:</h4>
+            <ul>
+                <li>आपको 30 मिनट में Confirmation Call आएगा</li>
+                <li>Email पे Booking Receipt भेज दी जाएगी</li>
+                <li>Check-in से 1 दिन पहले Reminder Call आएगा</li>
+                <li>Payment Check-in के Time कर सकते हैं</li>
+            </ul>
+        </div>
+
+        <div class="action-buttons">
+            <a href="index.html" class="btn-action btn-home">
+                🏠 Back to Home
+            </a>
+            <a href="https://wa.me/918580445655?text=Booking%20Confirmed%20-%20Need%20Help" class="btn-action btn-whatsapp" target="_blank">
+                💬 WhatsApp Us
+            </a>
+            <a href="tel:+918580445655" class="btn-action btn-call">
+                📞 Call Us
+            </a>
+        </div>
+
+        <div class="footer-text">
+            <p><strong>Hotel Sandwas, Thachi</strong></p>
+            <p>📍 Village Sandwas, Thachi Valley, Mandi, Himachal Pradesh</p>
+            <p>📞 +91 85804 45655 | 📧 info@hotelsandwas.com</p>
+            <p style="margin-top: 20px;">© 2026 Hotel Sandwas. सभी अधिकार सुरक्षित हैं</p>
+        </div>
+    </div>
+
+<script>
+    // LocalStorage से Data Load करो
+    const bookingData = JSON.parse(localStorage.getItem('bookingData'));
+
+    if (bookingData) {
+        document.getElementById('bookName').innerText = bookingData.name || '-';
+        document.getElementById('bookPhone').innerText = bookingData.phone || '-';
+        document.getElementById('bookEmail').innerText = bookingData.email || '-';
+        document.getElementById('bookCheckin').innerText = bookingData.checkin || '-';
+        document.getElementById('bookCheckout').innerText = bookingData.checkout || '-';
+        document.getElementById('bookRoom').innerText = bookingData.roomType || '-';
+        document.getElementById('bookGuests').innerText = bookingData.guests || '-';
+        document.getElementById('bookNights').innerText = bookingData.nights || '-';
+        document.getElementById('bookTotal').innerText = bookingData.total || '₹0';
+    } else {
+        document.querySelector('.booking-details').innerHTML = '<p style="text-align:center; color:#666;">No booking data found. Please book again.</p>';
+    }
+</script>
+</body>
+</html>
